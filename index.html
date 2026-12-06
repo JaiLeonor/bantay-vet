@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bantay Vet · gentle care for dogs and cats (concept)</title>
+  <meta name="description" content="Bantay Vet is a concept vet clinic site: check-ups, vaccines and surgery for dogs and cats in Quezon City, with online booking.">
+  <meta name="theme-color" content="#0b7a75">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b7a75'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-weight='800' font-size='17' text-anchor='middle' fill='%23fff'%3EB%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <p class="concept-bar">Concept site: Bantay Vet is a made-up clinic. Designed and built by <a href="https://github.com/JaiLeonor">Jairus Leonor</a>.</p>
+
+  <header class="site-head">
+    <a class="logo" href="#top">Bantay <span>Vet</span></a>
+    <nav aria-label="Main">
+      <ul class="nav">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#vets">Our vets</a></li>
+        <li><a href="#find">Find us</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-small" href="#book">Book a visit</a>
+  </header>
+
+  <div class="emergency" role="note">
+    <strong>24/7 emergency line</strong>
+    <span>(02) 8000 0000 <span class="sample">sample number</span></span>
+  </div>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <h1>Gentle care for dogs and cats.</h1>
+        <p class="lead">Check-ups, vaccines and surgery in Quezon City. Book online in under a minute.</p>
+        <a class="btn" href="#book">Book a visit</a>
+        <div class="slots-wrap">
+          <h2 class="slots-h">Next free times</h2>
+          <ul class="slots" id="hero-slots"></ul>
+        </div>
+      </div>
+      <figure class="hero-pic">
+        <img src="img/german-shepherd-puppy-31894384388.jpg" width="1920" height="1280" alt="A German Shepherd puppy standing at the front of a small boat" fetchpriority="high">
+      </figure>
+    </section>
+
+    <section class="book" id="book" aria-labelledby="book-h">
+      <div class="section-head">
+        <h2 id="book-h">Book a visit</h2>
+        <p>Choose a time that suits you. We'll send a text the day before to remind you.</p>
+      </div>
+      <form class="book-form" id="book-form" novalidate>
+        <fieldset class="choice">
+          <legend>Your pet</legend>
+          <div class="choice-row">
+            <label class="choice-item"><input type="radio" name="pet" value="Dog" checked><span>Dog</span></label>
+            <label class="choice-item"><input type="radio" name="pet" value="Cat"><span>Cat</span></label>
+          </div>
+        </fieldset>
+        <label class="field">
+          <span>Pet's name</span>
+          <input name="petName" required autocomplete="off">
+        </label>
+        <label class="field field-wide">
+          <span>What do they need?</span>
+          <select name="service" id="service" required></select>
+        </label>
+        <label class="field">
+          <span>Day</span>
+          <select name="day" id="day" required></select>
+        </label>
+        <fieldset class="choice field-wide">
+          <legend>Time</legend>
+          <div class="times" id="times"></div>
+        </fieldset>
+        <label class="field">
+          <span>Your name</span>
+          <input name="owner" required autocomplete="name">
+        </label>
+        <label class="field">
+          <span>Mobile number</span>
+          <input name="phone" type="tel" required autocomplete="tel" inputmode="tel">
+        </label>
+        <div class="book-foot field-wide">
+          <p class="form-error" id="book-error" role="alert"></p>
+          <button class="btn" type="submit">Confirm booking</button>
+        </div>
+      </form>
+      <div class="book-done" id="book-done" hidden tabindex="-1">
+        <h3>You're booked in.</h3>
+        <p id="done-summary"></p>
+        <p class="note">This is a concept site, so nothing was booked. On the real site this goes to the clinic's calendar.</p>
+        <button class="btn btn-ghost" type="button" id="book-again">Book another visit</button>
+      </div>
+    </section>
+
+    <section class="services" id="services" aria-labelledby="services-h">
+      <div class="services-text">
+        <h2 id="services-h">Services and prices</h2>
+        <p>Starting prices for a healthy adult pet. We always tell you the full cost before we start.</p>
+        <ul class="price-list" id="price-list"></ul>
+      </div>
+      <figure class="services-pic">
+        <img src="img/yawning-cat-portrait-8423278464.jpg" width="1920" height="2440" alt="A tabby cat mid-yawn, showing its teeth" loading="lazy" decoding="async">
+      </figure>
+    </section>
+
+    <section class="vets" id="vets" aria-labelledby="vets-h">
+      <h2 id="vets-h">Our vets</h2>
+      <div class="vet-list">
+        <article class="vet">
+          <h3>Dr. Paolo Santos</h3>
+          <p class="vet-role">Dogs · surgery</p>
+          <p>Fifteen years in practice. Handles our spay and neuter days and anything with stitches.</p>
+        </article>
+        <article class="vet">
+          <h3>Dr. Bea Villanueva</h3>
+          <p class="vet-role">Cats · dental care</p>
+          <p>Runs our quiet, cats-only hours on Tuesday and Thursday mornings, away from barking.</p>
+        </article>
+        <figure class="vet-pic">
+          <img src="img/silver-tabby-cat-portrait-in-texas.jpg" width="1920" height="1440" alt="A silver tabby cat with amber eyes lying on a brick path" loading="lazy" decoding="async">
+        </figure>
+      </div>
+      <p class="sample-note">Sample vets for this concept site.</p>
+    </section>
+
+    <section class="find" id="find" aria-labelledby="find-h">
+      <div class="find-text">
+        <h2 id="find-h">Find us</h2>
+        <p class="address">Kamuning, Quezon City<br><span class="sample">Sample address for this concept</span></p>
+        <p>Ground floor with a ramp. Two parking slots in front; cats can wait in a separate room.</p>
+        <table class="hours">
+          <caption>Clinic hours</caption>
+          <tbody id="hours"></tbody>
+        </table>
+        <p class="note">Outside these hours, call the emergency line.</p>
+      </div>
+      <div class="map">
+        <iframe title="Map of Kamuning, Quezon City" src="https://www.openstreetmap.org/export/embed.html?bbox=121.0290%2C14.6250%2C121.0430%2C14.6340&amp;layer=mapnik" loading="lazy"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <p class="logo">Bantay <span>Vet</span></p>
+    <p>A concept site for a made-up vet clinic, designed and built by Jairus Leonor (whimsicalcoda). <a href="https://github.com/JaiLeonor/bantay-vet">See the code</a>.</p>
+    <details class="credits">
+      <summary>Photo credits</summary>
+      <ul>
+        <li><a href="https://commons.wikimedia.org/w/index.php?curid=135890875">German Shepherd Puppy</a> by Reba Spike, CC BY 2.0</li>
+        <li><a href="https://commons.wikimedia.org/w/index.php?curid=45860880">Yawning cat portrait</a> by Evan Blaser, CC BY 2.0</li>
+        <li><a href="https://commons.wikimedia.org/w/index.php?curid=15511775">Silver Tabby Cat Portrait in Texas</a> by Snaps880, CC BY-SA 3.0</li>
+        <li>Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></li>
+      </ul>
+    </details>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
