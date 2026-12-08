@@ -1,0 +1,30 @@
+---
+import Layout from '../layouts/Layout.astro'
+import SiteHeader from '../components/SiteHeader.jsx'
+import Booking from '../components/Booking.jsx'
+import Services from '../components/Services.jsx'
+import Vets from '../components/Vets.jsx'
+import Find from '../components/Find.jsx'
+import HoursTable from '../components/HoursTable.jsx'
+import SiteFooter from '../components/SiteFooter.jsx'
+
+// Every component is React. Ones without a client:* directive become plain HTML at build time
+// and send no JavaScript; ones with it (the first screen with its booking form, the hours table)
+// also run in the browser, because they depend on today's date or respond to taps.
+---
+
+<Layout
+  title="Bantay Vet · gentle care for dogs and cats (concept)"
+  description="Bantay Vet is a concept vet clinic site: check-ups, vaccines and surgery for dogs and cats in Quezon City, with online booking."
+>
+  <SiteHeader />
+  <main id="main">
+    <Booking client:load />
+    <Services />
+    <Vets />
+    <Find>
+      <HoursTable client:idle />
+    </Find>
+  </main>
+  <SiteFooter />
+</Layout>
