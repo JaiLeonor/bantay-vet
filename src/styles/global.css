@@ -108,12 +108,12 @@ section { padding: clamp(80px, 10vw, 140px) var(--m) 0; }
 .price-list .p-name { font-weight: 600; font-size: 18px; }
 .price-list .p-price { font-weight: 600; font-variant-numeric: tabular-nums; }
 .price-list .p-desc { grid-column: 1 / -1; color: var(--muted); font-size: 15px; }
-.services-pic img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; }
+.services-pic img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; }
 
 .vet-list { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 32px; margin-top: 40px; align-items: start; }
 .vet { display: grid; gap: 8px; padding-top: 20px; border-top: 4px solid var(--acc); }
 .vet-role { color: var(--acc); font-weight: 600; }
-.vet-pic img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; }
+.vet-pic img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; }
 .sample-note { margin-top: 16px; }
 
 .find { display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; align-items: start; }
