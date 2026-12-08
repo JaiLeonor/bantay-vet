@@ -1,4 +1,5 @@
-export default function Vets() {
+// photo: the photo's files from src/lib/photos.js.
+export default function Vets({ photo }) {
   return (
     <section className="vets" id="vets" aria-labelledby="vets-h">
       <h2 id="vets-h">Our vets</h2>
@@ -15,9 +16,11 @@ export default function Vets() {
         </article>
         <figure className="vet-pic">
           <img
-            src="/img/silver-tabby-cat-portrait-in-texas.jpg"
-            width="1920"
-            height="1440"
+            src={photo.src}
+            srcSet={photo.srcSet}
+            sizes="(max-width: 500px) calc(100vw - 40px), (max-width: 860px) 92vw, (max-width: 1400px) calc(34.5vw - 24px), 474px"
+            width={photo.width}
+            height={photo.height}
             alt="A silver tabby cat with amber eyes lying on a brick path"
             loading="lazy"
             decoding="async"

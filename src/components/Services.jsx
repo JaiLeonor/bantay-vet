@@ -1,7 +1,8 @@
 import { SERVICES } from '../data/services.js'
 import { peso } from '../lib/format.js'
 
-export default function Services() {
+// photo: the photo's files from src/lib/photos.js.
+export default function Services({ photo }) {
   return (
     <section className="services" id="services" aria-labelledby="services-h">
       <div className="services-text">
@@ -19,9 +20,11 @@ export default function Services() {
       </div>
       <figure className="services-pic">
         <img
-          src="/img/yawning-cat-portrait-8423278464.jpg"
-          width="1920"
-          height="2440"
+          src={photo.src}
+          srcSet={photo.srcSet}
+          sizes="(max-width: 500px) calc(100vw - 40px), (max-width: 860px) 92vw, (max-width: 1400px) calc(40vw - 21px), 557px"
+          width={photo.width}
+          height={photo.height}
           alt="A tabby cat mid-yawn, showing its teeth"
           loading="lazy"
           decoding="async"

@@ -7,10 +7,17 @@ import Vets from '../components/Vets.jsx'
 import Find from '../components/Find.jsx'
 import HoursTable from '../components/HoursTable.jsx'
 import SiteFooter from '../components/SiteFooter.jsx'
+import { photo } from '../lib/photos.js'
+import puppy from '../assets/img/german-shepherd-puppy-31894384388.jpg'
+import yawningCat from '../assets/img/yawning-cat-portrait-8423278464.jpg'
+import tabby from '../assets/img/silver-tabby-cat-portrait-in-texas.jpg'
 
 // Every component is React. Ones without a client:* directive become plain HTML at build time
 // and send no JavaScript; ones with it (the first screen with its booking form, the hours table)
 // also run in the browser, because they depend on today's date or respond to taps.
+
+// Photos are resized to webp at build time; components get the file names and sizes as props.
+const [heroPhoto, servicesPhoto, vetsPhoto] = await Promise.all([photo(puppy), photo(yawningCat), photo(tabby)])
 ---
 
 <Layout
@@ -19,9 +26,9 @@ import SiteFooter from '../components/SiteFooter.jsx'
 >
   <SiteHeader />
   <main id="main">
-    <Booking client:load />
-    <Services />
-    <Vets />
+    <Booking client:load photo={heroPhoto} />
+    <Services photo={servicesPhoto} />
+    <Vets photo={vetsPhoto} />
     <Find>
       <HoursTable client:idle />
     </Find>

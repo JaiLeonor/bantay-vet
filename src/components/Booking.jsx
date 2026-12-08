@@ -11,8 +11,8 @@ const EMPTY_FORM = { pet: 'Dog', petName: '', service: SERVICES[0].id, day: '', 
 const dayKey = (entry) => entry.d.toISOString().slice(0, 10)
 
 // The first screen and the booking form. They live in one component because tapping one of the
-// "next free times" on the first screen fills in the form.
-export default function Booking() {
+// "next free times" on the first screen fills in the form. photo: the hero photo's files from src/lib/photos.js.
+export default function Booking({ photo }) {
   // Upcoming days with a free time. null until worked out in the browser: free times depend on
   // today's date, so they must never be baked in at build time. They refresh as the clock moves on.
   const today = useManilaToday()
@@ -202,9 +202,11 @@ export default function Booking() {
         </div>
         <figure className="hero-pic">
           <img
-            src="/img/german-shepherd-puppy-31894384388.jpg"
-            width="1920"
-            height="1280"
+            src={photo.src}
+            srcSet={photo.srcSet}
+            sizes="(max-width: 860px) 100vw, 49vw"
+            width={photo.width}
+            height={photo.height}
             alt="A German Shepherd puppy standing at the front of a small boat"
             fetchPriority="high"
           />
