@@ -171,6 +171,9 @@ body:has(.not-found) main { flex: 1; }
   .map iframe { height: 320px; }
   .book-done { padding: 24px; }
 }
+@media print {
+  .emergency { position: static; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
