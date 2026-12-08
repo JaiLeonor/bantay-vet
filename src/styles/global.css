@@ -148,7 +148,7 @@ body:has(.not-found) main { flex: 1; }
 .site-foot { margin-top: clamp(80px, 10vw, 140px); background: var(--ink); color: #fff; padding: 48px var(--m); display: grid; gap: 16px; }
 .site-foot .logo span { color: #6fd3cc; }
 .site-foot p { max-width: 60ch; }
-.credits summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.credits summary { cursor: pointer; font-weight: 600; min-height: 44px; display: list-item; padding-block: 10px; }
 .credits ul { display: grid; gap: 6px; font-size: 14px; padding-top: 8px; }
 
 @media (max-width: 860px) {
