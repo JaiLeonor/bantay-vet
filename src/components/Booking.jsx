@@ -14,38 +14,101 @@ export default function Booking() {
   const [days, setDays] = useState(null)
   const [form, setForm] = useState(EMPTY_FORM)
   const [error, setError] = useState('')
+  const [badField, setBadField] = useState(null)
+  const [tries, setTries] = useState(0)
   const [booked, setBooked] = useState(null)
 
   const bookRef = useRef(null)
   const formRef = useRef(null)
   const petNameRef = useRef(null)
   const doneRef = useRef(null)
-  const bookingAgain = useRef(false)
+  const pending = useRef(null)
+
+  // Keep anything typed or chosen before the page's script started.
+  useEffect(() => {
+    const data = new FormData(formRef.current)
+    const typed = {}
+    for (const field of ['pet', 'petName', 'service', 'owner', 'phone']) {
+      const value = data.get(field)
+      if (typeof value === 'string') typed[field] = value
+    }
+    setForm((f) => ({ ...f, ...typed }))
+  }, [])
 
   useEffect(() => setDays(upcomingDays(manilaToday())), [])
 
-  // Move focus to the confirmation once it shows, and back to the form after "book another visit".
+  // Move focus to the confirmation once it shows, and back to the form after "book another visit"
+  // or a free-time tap from the first screen.
   useEffect(() => {
     if (booked) {
       doneRef.current.focus()
-    } else if (bookingAgain.current) {
-      bookingAgain.current = false
+    } else if (pending.current === 'pick') {
+      pending.current = null
+      showPetName()
+    } else if (pending.current === 'again') {
+      pending.current = null
       petNameRef.current.focus()
     }
   }, [booked])
 
+  // After a failed confirm, put focus on the field that needs attention.
+  useEffect(() => {
+    if (tries) formRef.current?.querySelector(`[name="${badField}"]:not(:disabled)`)?.focus()
+  }, [tries])
+
   const day = days?.[Number(form.day)]
-  const update = (field) => (e) => setForm((f) => ({ ...f, [field]: e.target.value }))
+
+  function fail(message, field) {
+    setError(message)
+    setBadField(field)
+    setTries((n) => n + 1)
+  }
+
+  function clearError() {
+    setError('')
+    setBadField(null)
+  }
+
+  const update = (field) => (e) => {
+    clearError()
+    setForm((f) => ({ ...f, [field]: e.target.value }))
+  }
+
+  // Each field in error is marked invalid and linked to the message.
+  const errorProps = (field) => ({
+    'aria-invalid': badField === field,
+    'aria-describedby': badField === field ? 'book-error' : undefined,
+  })
 
   // The first three free times across the coming days.
   const nextFree = (days ?? [])
     .flatMap((entry, idx) => entry.slots.filter((s) => s.free).map((slot) => ({ idx, entry, slot })))
     .slice(0, 3)
 
+  // Scroll so the section top shows, or further down when needed to bring Pet's name fully on screen,
+  // then focus it without scrolling again.
+  function showPetName() {
+    const field = petNameRef.current
+    if (!field) return
+    const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0
+    const pageTop = (el) => el.getBoundingClientRect().top + window.scrollY
+    const top = Math.max(pageTop(bookRef.current) - pad, pageTop(field) + field.offsetHeight + 24 - window.innerHeight)
+    window.scrollTo({ top })
+    field.focus({ preventScroll: true })
+  }
+
   function pickFreeTime({ idx, slot }) {
-    setForm((f) => ({ ...f, day: String(idx), time: String(slot.mins) }))
-    bookRef.current.scrollIntoView()
-    petNameRef.current?.focus({ preventScroll: true })
+    const pick = { day: String(idx), time: String(slot.mins) }
+    clearError()
+    if (booked) {
+      // A booking is showing: start a new one with this time.
+      setForm({ ...EMPTY_FORM, ...pick })
+      pending.current = 'pick'
+      setBooked(null)
+    } else {
+      setForm((f) => ({ ...f, ...pick }))
+      showPetName()
+    }
   }
 
   function confirm(e) {
@@ -57,11 +120,15 @@ export default function Booking() {
       ['phone', 'your mobile number'],
     ].find(([field]) => !form[field].trim())
     if (missing) {
-      setError(`Please add ${missing[1]}.`)
-      formRef.current.querySelector(`[name="${missing[0]}"]:not(:disabled)`)?.focus()
+      fail(`Please add ${missing[1]}.`, missing[0])
       return
     }
-    setError('')
+    const digits = form.phone.replace(/[\s().-]/g, '')
+    if (!/^\+?\d{10,13}$/.test(digits)) {
+      fail('Please enter a mobile number, like 0917 123 4567.', 'phone')
+      return
+    }
+    clearError()
     const service = SERVICES.find((s) => s.id === form.service)
     const when = day.i < 2 ? dayName(day).toLowerCase() : `on ${dayName(day)}`
     setBooked(
@@ -72,7 +139,7 @@ export default function Booking() {
 
   function bookAgain() {
     setForm(EMPTY_FORM)
-    bookingAgain.current = true
+    pending.current = 'again'
     setBooked(null)
   }
 
@@ -88,12 +155,8 @@ export default function Booking() {
             <ul className="slots" id="hero-slots">
               {nextFree.map((free) => (
                 <li key={`${free.idx}-${free.slot.mins}`}>
-                  <button
-                    type="button"
-                    aria-label={`Book ${dayName(free.entry)} at ${label(free.slot.mins)}`}
-                    onClick={() => pickFreeTime(free)}
-                  >
-                    {dayName(free.entry)}
+                  <button type="button" onClick={() => pickFreeTime(free)}>
+                    {dayName(free.entry)}{' '}
                     <small>{label(free.slot.mins)}</small>
                   </button>
                 </li>
@@ -140,7 +203,7 @@ export default function Booking() {
             </fieldset>
             <label className="field">
               <span>Pet's name</span>
-              <input name="petName" required autoComplete="off" ref={petNameRef} value={form.petName} onChange={update('petName')} />
+              <input name="petName" required autoComplete="off" ref={petNameRef} value={form.petName} onChange={update('petName')} {...errorProps('petName')} />
             </label>
             <label className="field field-wide">
               <span>What do they need?</span>
@@ -157,14 +220,17 @@ export default function Booking() {
                 id="day"
                 required
                 value={form.day}
-                onChange={(e) => setForm((f) => ({ ...f, day: e.target.value, time: '' }))}
+                onChange={(e) => {
+                  clearError()
+                  setForm((f) => ({ ...f, day: e.target.value, time: '' }))
+                }}
               >
                 {(days ?? []).map((entry, idx) => (
                   <option key={entry.i} value={String(idx)}>{dayName(entry)}</option>
                 ))}
               </select>
             </label>
-            <fieldset className="choice field-wide">
+            <fieldset className="choice field-wide" aria-describedby={badField === 'time' ? 'book-error' : undefined}>
               <legend>Time</legend>
               <div className="times" id="times">
                 {days && !day && <p className="empty">No free times this week. Please call the clinic.</p>}
@@ -188,15 +254,15 @@ export default function Booking() {
             </fieldset>
             <label className="field">
               <span>Your name</span>
-              <input name="owner" required autoComplete="name" value={form.owner} onChange={update('owner')} />
+              <input name="owner" required autoComplete="name" value={form.owner} onChange={update('owner')} {...errorProps('owner')} />
             </label>
             <label className="field">
               <span>Mobile number</span>
-              <input name="phone" type="tel" required autoComplete="tel" inputMode="tel" value={form.phone} onChange={update('phone')} />
+              <input name="phone" type="tel" required autoComplete="tel" inputMode="tel" value={form.phone} onChange={update('phone')} {...errorProps('phone')} />
             </label>
             <div className="book-foot field-wide">
-              <p className="form-error" id="book-error" role="alert">{error}</p>
-              <button className="btn" type="submit">Confirm booking</button>
+              <p className="form-error" id="book-error" role="alert">{error && <span key={tries}>{error}</span>}</p>
+              <button className="btn" type="submit" disabled={days === null}>Confirm booking</button>
             </div>
           </form>
         )}

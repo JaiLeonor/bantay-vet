@@ -77,11 +77,13 @@ section { padding: clamp(80px, 10vw, 140px) var(--m) 0; }
 .field-wide { grid-column: 1 / -1; }
 .field { display: grid; gap: 6px; font-weight: 600; font-size: 15px; }
 .field input, .field select { min-height: 52px; padding: 10px 14px; border: 1px solid #9cc5c0; border-radius: 10px; background: #fff; font: 400 16px Figtree, sans-serif; color: var(--ink); }
+.field input[aria-invalid='true'] { border-color: #9a2c12; box-shadow: 0 0 0 1px #9a2c12; }
 .choice { border: 0; padding: 0; min-width: 0; }
 .choice legend { font-weight: 600; font-size: 15px; margin-bottom: 6px; }
 .choice-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-width: 360px; }
 .choice-item { position: relative; cursor: pointer; }
 .choice-item input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.choice-item:has(input:disabled), .choice-item input:disabled { cursor: not-allowed; }
 .choice-item span { display: flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 10px; background: #fff; border: 1px solid #9cc5c0; font-weight: 600; transition: background-color 0.2s, color 0.2s; }
 .choice-item input:checked + span { background: var(--acc); color: #fff; border-color: var(--acc); }
 .choice-item input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; }
@@ -90,7 +92,7 @@ section { padding: clamp(80px, 10vw, 140px) var(--m) 0; }
 .times .empty { grid-column: 1 / -1; color: var(--muted); font-weight: 400; }
 .book-foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
 .form-error { color: #9a2c12; font-weight: 600; }
-.book-done { background: var(--tint); padding: 40px; border-radius: 16px; max-width: 640px; display: grid; gap: 16px; justify-items: start; }
+.book-done { background: var(--tint); padding: 40px; border-radius: 16px; max-width: 640px; display: grid; gap: 16px; justify-items: start; overflow-wrap: anywhere; }
 .book-done h3 { font-size: 2rem; }
 
 .services { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: start; }
