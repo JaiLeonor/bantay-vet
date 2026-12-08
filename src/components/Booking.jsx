@@ -306,6 +306,7 @@ export default function Booking({ photo }) {
               <p className="form-error" id="book-error" role="alert">{error && <span key={tries}>{error}</span>}</p>
               <button className="btn" type="submit" disabled={days === null}>Confirm booking</button>
             </div>
+            <noscript className="field-wide"><p className="note">Booking online needs JavaScript turned on.</p></noscript>
           </form>
         )}
       </section>
