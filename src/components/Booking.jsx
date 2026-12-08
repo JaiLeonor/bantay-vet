@@ -1,17 +1,22 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { SERVICES } from '../data/services.js'
 import { label, peso } from '../lib/format.js'
-import { manilaToday } from '../lib/manila.js'
+import { manilaNow, useManilaToday } from '../lib/manila.js'
 import { dayName, upcomingDays } from '../lib/slots.js'
 
-const EMPTY_FORM = { pet: 'Dog', petName: '', service: SERVICES[0].id, day: '0', time: '', owner: '', phone: '' }
+// day holds the chosen date ("2026-12-08"); empty means the first day that has a free time.
+const EMPTY_FORM = { pet: 'Dog', petName: '', service: SERVICES[0].id, day: '', time: '', owner: '', phone: '' }
+
+// Days are looked up by their date, not their place in the list, because the list moves on as time passes.
+const dayKey = (entry) => entry.d.toISOString().slice(0, 10)
 
 // The first screen and the booking form. They live in one component because tapping one of the
 // "next free times" on the first screen fills in the form.
 export default function Booking() {
   // Upcoming days with a free time. null until worked out in the browser: free times depend on
-  // today's date, so they must never be baked in at build time.
-  const [days, setDays] = useState(null)
+  // today's date, so they must never be baked in at build time. They refresh as the clock moves on.
+  const today = useManilaToday()
+  const days = useMemo(() => (today ? upcomingDays(today) : null), [today])
   const [form, setForm] = useState(EMPTY_FORM)
   const [error, setError] = useState('')
   const [badField, setBadField] = useState(null)
@@ -35,7 +40,17 @@ export default function Booking() {
     setForm((f) => ({ ...f, ...typed }))
   }, [])
 
-  useEffect(() => setDays(upcomingDays(manilaToday())), [])
+  // When the free times refresh, drop a day or time that is no longer free.
+  useEffect(() => {
+    if (!days) return
+    setForm((f) => {
+      const entry = days.find((e) => dayKey(e) === f.day)
+      if (f.day && !entry) return { ...f, day: '', time: '' }
+      const slots = (entry ?? days[0])?.slots ?? []
+      if (f.time && !slots.some((s) => s.free && String(s.mins) === f.time)) return { ...f, time: '' }
+      return f
+    })
+  }, [days])
 
   // Move focus to the confirmation once it shows, and back to the form after "book another visit"
   // or a free-time tap from the first screen.
@@ -56,7 +71,7 @@ export default function Booking() {
     if (tries) formRef.current?.querySelector(`[name="${badField}"]:not(:disabled)`)?.focus()
   }, [tries])
 
-  const day = days?.[Number(form.day)]
+  const day = days?.find((entry) => dayKey(entry) === form.day) ?? days?.[0]
 
   function fail(message, field) {
     setError(message)
@@ -82,7 +97,7 @@ export default function Booking() {
 
   // The first three free times across the coming days.
   const nextFree = (days ?? [])
-    .flatMap((entry, idx) => entry.slots.filter((s) => s.free).map((slot) => ({ idx, entry, slot })))
+    .flatMap((entry) => entry.slots.filter((s) => s.free).map((slot) => ({ entry, slot })))
     .slice(0, 3)
 
   // Scroll so the section top shows, or further down when needed to bring Pet's name fully on screen,
@@ -97,8 +112,8 @@ export default function Booking() {
     field.focus({ preventScroll: true })
   }
 
-  function pickFreeTime({ idx, slot }) {
-    const pick = { day: String(idx), time: String(slot.mins) }
+  function pickFreeTime({ entry, slot }) {
+    const pick = { day: dayKey(entry), time: String(slot.mins) }
     clearError()
     if (booked) {
       // A booking is showing: start a new one with this time.
@@ -128,16 +143,27 @@ export default function Booking() {
       fail('Please enter a mobile number, like 0917 123 4567.', 'phone')
       return
     }
+    // Check the time again: the page may have been open for a while.
+    const fresh = upcomingDays(manilaNow())
+    const chosen = day && fresh.find((entry) => dayKey(entry) === dayKey(day))
+    if (!chosen?.slots.some((s) => s.free && s.mins === Number(form.time))) {
+      setForm((f) => ({ ...f, day: chosen ? f.day : '', time: '' }))
+      fail('That time has passed. Please choose another.', 'time')
+      return
+    }
     clearError()
     const service = SERVICES.find((s) => s.id === form.service)
-    const when = day.i < 2 ? dayName(day).toLowerCase() : `on ${dayName(day)}`
+    const when = chosen.i < 2 ? dayName(chosen).toLowerCase() : `on ${dayName(chosen)}`
+    // A same-day booking can't get a reminder the day before.
+    const reminder = chosen.i === 0 ? 'to confirm' : 'the day before'
     setBooked(
       `${form.petName.trim()} (${form.pet.toLowerCase()}) for ${service.name.toLowerCase()}, ${when} at ${label(Number(form.time))}. ` +
-        `We'll text ${form.phone.trim()} the day before.`,
+        `We'll text ${form.phone.trim()} ${reminder}.`,
     )
   }
 
   function bookAgain() {
+    manilaNow()
     setForm(EMPTY_FORM)
     pending.current = 'again'
     setBooked(null)
@@ -154,7 +180,7 @@ export default function Booking() {
             <h2 className="slots-h">Next free times</h2>
             <ul className="slots" id="hero-slots">
               {nextFree.map((free) => (
-                <li key={`${free.idx}-${free.slot.mins}`}>
+                <li key={`${dayKey(free.entry)}-${free.slot.mins}`}>
                   <button type="button" onClick={() => pickFreeTime(free)}>
                     {dayName(free.entry)}{' '}
                     <small>{label(free.slot.mins)}</small>
@@ -219,14 +245,14 @@ export default function Booking() {
                 name="day"
                 id="day"
                 required
-                value={form.day}
+                value={day ? dayKey(day) : ''}
                 onChange={(e) => {
                   clearError()
                   setForm((f) => ({ ...f, day: e.target.value, time: '' }))
                 }}
               >
-                {(days ?? []).map((entry, idx) => (
-                  <option key={entry.i} value={String(idx)}>{dayName(entry)}</option>
+                {(days ?? []).map((entry) => (
+                  <option key={dayKey(entry)} value={dayKey(entry)}>{dayName(entry)}</option>
                 ))}
               </select>
             </label>
@@ -242,7 +268,11 @@ export default function Booking() {
                       value={s.mins}
                       disabled={!s.free}
                       checked={form.time === String(s.mins)}
-                      onChange={update('time')}
+                      onChange={(e) => {
+                        clearError()
+                        // Pin the day with the time, so a refresh of the free times can't move the booking to another day.
+                        setForm((f) => ({ ...f, day: dayKey(day), time: e.target.value }))
+                      }}
                     />
                     <span>
                       {label(s.mins)}
