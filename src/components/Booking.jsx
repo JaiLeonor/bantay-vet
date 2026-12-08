@@ -28,6 +28,7 @@ export default function Booking() {
   const petNameRef = useRef(null)
   const doneRef = useRef(null)
   const pending = useRef(null)
+  const scrolledToHash = useRef(false)
 
   // Keep anything typed or chosen before the page's script started.
   useEffect(() => {
@@ -50,6 +51,15 @@ export default function Booking() {
       if (f.time && !slots.some((s) => s.free && String(s.mins) === f.time)) return { ...f, time: '' }
       return f
     })
+  }, [days])
+
+  // A link straight to a section (/#find) lands short, because the free times fill in above it after load.
+  // Scroll to it again once they are in.
+  useEffect(() => {
+    if (!days || scrolledToHash.current) return
+    scrolledToHash.current = true
+    const id = decodeURIComponent(window.location.hash.slice(1))
+    if (id) document.getElementById(id)?.scrollIntoView()
   }, [days])
 
   // Move focus to the confirmation once it shows, and back to the form after "book another visit"
@@ -171,7 +181,7 @@ export default function Booking() {
 
   return (
     <>
-      <section className="hero" id="top">
+      <section className="hero">
         <div className="hero-copy">
           <h1>Gentle care for dogs and cats.</h1>
           <p className="lead">Check-ups, vaccines and surgery in Quezon City. Book online in under a minute.</p>

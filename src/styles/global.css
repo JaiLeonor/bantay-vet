@@ -78,8 +78,8 @@ section { padding: clamp(80px, 10vw, 140px) var(--m) 0; }
 
 .book-form { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 32px; background: var(--tint); padding: clamp(24px, 4vw, 48px); border-radius: 16px; }
 .field-wide { grid-column: 1 / -1; }
-.field { display: grid; gap: 6px; font-weight: 600; font-size: 15px; }
-.field input, .field select { min-height: 52px; padding: 10px 14px; border: 1px solid #5a8984; border-radius: 10px; background: #fff; font: 400 16px Figtree, sans-serif; color: var(--ink); }
+.field { display: grid; gap: 6px; font-weight: 600; font-size: 15px; min-width: 0; }
+.field input, .field select { min-width: 0; min-height: 52px; padding: 10px 14px; border: 1px solid #5a8984; border-radius: 10px; background: #fff; font: 400 16px Figtree, sans-serif; color: var(--ink); }
 .field input[aria-invalid='true'] { border-color: #9a2c12; box-shadow: 0 0 0 1px #9a2c12; }
 .choice { border: 0; padding: 0; min-width: 0; }
 .choice legend { font-weight: 600; font-size: 15px; margin-bottom: 6px; }
@@ -122,7 +122,7 @@ section { padding: clamp(80px, 10vw, 140px) var(--m) 0; }
 .hours { border-collapse: collapse; width: 100%; max-width: 420px; font-variant-numeric: tabular-nums; }
 .hours caption { text-align: left; font-weight: 600; margin-bottom: 8px; }
 .hours th, .hours td { text-align: left; padding: 8px 0; border-bottom: 1px solid #d5e8e5; font-weight: 400; }
-.hours td { text-align: right; }
+.hours td { text-align: right; white-space: nowrap; }
 .hours tr.today th, .hours tr.today td { font-weight: 800; color: var(--acc); }
 .map iframe { width: 100%; height: 440px; border: 0; border-radius: 16px; }
 
@@ -140,8 +140,12 @@ section { padding: clamp(80px, 10vw, 140px) var(--m) 0; }
   .book-form { grid-template-columns: 1fr; }
   .services-pic img { aspect-ratio: 16 / 10; }
 }
-@media (max-width: 520px) {
+@media (max-width: 600px) {
   .site-head .btn-small { display: none; }
+}
+@media (max-width: 520px) {
+  /* Room for the emergency bar when it wraps to two lines, plus a field's label and focus ring. */
+  html { scroll-padding-top: 112px; }
   .lead { font-size: 18px; }
   .map iframe { height: 320px; }
   .book-done { padding: 24px; }
