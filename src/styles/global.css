@@ -17,6 +17,9 @@ img, iframe { display: block; max-width: 100%; }
 ul { list-style: none; padding: 0; }
 a { color: inherit; text-underline-offset: 0.2em; }
 :focus-visible { outline: 3px solid var(--acc); outline-offset: 3px; }
+/* On the dark bars the teal ring is too faint; the footer logo's light teal stands out there. */
+.concept-bar :focus-visible, .site-foot :focus-visible { outline-color: #6fd3cc; }
+.skip:focus-visible { outline-color: #6fd3cc; outline-offset: -6px; }
 h1, h2, h3 { font-weight: 800; letter-spacing: -0.03em; line-height: 1; text-wrap: balance; }
 h2 { font-size: clamp(2.25rem, 1.5rem + 3vw, 3.75rem); }
 h3 { font-size: 1.375rem; letter-spacing: -0.01em; }
@@ -76,7 +79,7 @@ section { padding: clamp(80px, 10vw, 140px) var(--m) 0; }
 .book-form { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 32px; background: var(--tint); padding: clamp(24px, 4vw, 48px); border-radius: 16px; }
 .field-wide { grid-column: 1 / -1; }
 .field { display: grid; gap: 6px; font-weight: 600; font-size: 15px; }
-.field input, .field select { min-height: 52px; padding: 10px 14px; border: 1px solid #9cc5c0; border-radius: 10px; background: #fff; font: 400 16px Figtree, sans-serif; color: var(--ink); }
+.field input, .field select { min-height: 52px; padding: 10px 14px; border: 1px solid #5a8984; border-radius: 10px; background: #fff; font: 400 16px Figtree, sans-serif; color: var(--ink); }
 .field input[aria-invalid='true'] { border-color: #9a2c12; box-shadow: 0 0 0 1px #9a2c12; }
 .choice { border: 0; padding: 0; min-width: 0; }
 .choice legend { font-weight: 600; font-size: 15px; margin-bottom: 6px; }
@@ -85,9 +88,13 @@ section { padding: clamp(80px, 10vw, 140px) var(--m) 0; }
 .choice-item input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
 .choice-item:has(input:disabled), .choice-item input:disabled { cursor: not-allowed; }
 .choice-item span { display: flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 10px; background: #fff; border: 1px solid #9cc5c0; font-weight: 600; transition: background-color 0.2s, color 0.2s; }
-.choice-item input:checked + span { background: var(--acc); color: #fff; border-color: var(--acc); }
+/* The heavier border marks the choice where background colours are dropped (high contrast, printing). */
+.choice-item input:checked + span { background: var(--acc); color: #fff; border: 3px solid var(--acc); }
 .choice-item input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; }
 .choice-item input:disabled + span { background: transparent; color: #7c9396; text-decoration: line-through; cursor: not-allowed; }
+@media (forced-colors: active) {
+  .choice-item input:checked + span { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; }
+}
 .times { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
 .times .empty { grid-column: 1 / -1; color: var(--muted); font-weight: 400; }
 .book-foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
