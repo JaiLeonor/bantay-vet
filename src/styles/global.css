@@ -136,6 +136,13 @@ section { padding: clamp(80px, 10vw, 140px) var(--m) 0; }
 .hours tr.today th, .hours tr.today td { font-weight: 800; color: var(--acc); }
 .map iframe { width: 100%; height: 440px; border: 0; border-radius: 16px; }
 
+.not-found { display: grid; gap: 20px; justify-items: start; }
+.not-found h1 { font-size: clamp(2.5rem, 1.5rem + 4vw, 4.5rem); }
+.not-found p { color: var(--muted); font-size: 20px; }
+/* The 404 page is shorter than most screens: let its main grow so the footer reaches the bottom. */
+body:has(.not-found) { display: flex; flex-direction: column; min-height: 100svh; }
+body:has(.not-found) main { flex: 1; }
+
 .site-foot { margin-top: clamp(80px, 10vw, 140px); background: var(--ink); color: #fff; padding: 48px var(--m); display: grid; gap: 16px; }
 .site-foot .logo span { color: #6fd3cc; }
 .site-foot p { max-width: 60ch; }

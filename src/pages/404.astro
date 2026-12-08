@@ -1,0 +1,22 @@
+---
+import Layout from '../layouts/Layout.astro'
+import SiteHeader from '../components/SiteHeader.jsx'
+import SiteFooter from '../components/SiteFooter.jsx'
+
+// Shown for any address that doesn't exist. The header's section links point back to the home page.
+---
+
+<Layout
+  title="Page not found · Bantay Vet (concept)"
+  description="This page doesn't exist on the Bantay Vet concept site."
+>
+  <SiteHeader home="/" />
+  <main id="main">
+    <section class="not-found" aria-labelledby="not-found-h">
+      <h1 id="not-found-h">Page not found</h1>
+      <p>There's nothing at this address.</p>
+      <a class="btn" href="/">Go to the home page</a>
+    </section>
+  </main>
+  <SiteFooter />
+</Layout>
