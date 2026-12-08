@@ -134,7 +134,9 @@ section { padding: clamp(80px, 10vw, 140px) var(--m) 0; }
 .hours th, .hours td { text-align: left; padding: 8px 0; border-bottom: 1px solid #d5e8e5; font-weight: 400; }
 .hours td { text-align: right; white-space: nowrap; }
 .hours tr.today th, .hours tr.today td { font-weight: 800; color: var(--acc); }
-.map iframe { width: 100%; height: 440px; border: 0; border-radius: 16px; }
+/* The map is a still preview, so swipes and the mouse wheel scroll the page; the link opens the full map. */
+.map iframe { width: 100%; height: 440px; border: 0; border-radius: 16px; pointer-events: none; }
+.map-link { display: inline-block; margin-top: 12px; padding: 10px 0; font-weight: 600; }
 
 .not-found { display: grid; gap: 20px; justify-items: start; }
 .not-found h1 { font-size: clamp(2.5rem, 1.5rem + 4vw, 4.5rem); }

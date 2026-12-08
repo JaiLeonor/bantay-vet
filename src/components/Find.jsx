@@ -18,6 +18,7 @@ export default function Find({ children }) {
           src="https://www.openstreetmap.org/export/embed.html?bbox=121.0290%2C14.6250%2C121.0430%2C14.6340&layer=mapnik"
           loading="lazy"
         />
+        <a className="map-link" href="https://www.openstreetmap.org/?mlat=14.6295&mlon=121.0360#map=17/14.6295/121.0360">Open the map</a>
       </div>
     </section>
   )
