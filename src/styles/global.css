@@ -1,0 +1,197 @@
+/* Arial sized to Figtree's latin file, so text keeps its size and line breaks when Figtree arrives. */
+@font-face {
+  font-family: 'Figtree fallback';
+  src: local('Arial');
+  size-adjust: 99.5961%;
+  ascent-override: 95.3853%;
+  descent-override: 25.1014%;
+  line-gap-override: 0%;
+}
+
+:root {
+  --bg: #ffffff;
+  --ink: #0f2a2e;
+  --muted: #4a6266;
+  --acc: #0b7a75;
+  --acc-dark: #08605c;
+  --tint: #e3f2f0;
+  --warm: #ffd166;
+  --m: clamp(20px, 4vw, 56px);
+  /* Side space that grows with the screen up to 1440 px (content 1440 - 2 x 56 = 1328 px), then keeps the
+     content centred. 100% is the width of the box it is used in, so use it only on full-width blocks. */
+  --edge: max(var(--m), (100% - 1328px) / 2);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.55 var(--font-figtree); overflow-x: clip; }
+img, iframe { display: block; max-width: 100%; }
+ul { list-style: none; padding: 0; }
+a { color: inherit; text-underline-offset: 0.2em; }
+:focus-visible { outline: 3px solid var(--acc); outline-offset: 3px; }
+/* On the dark bars the teal ring is too faint; the footer logo's light teal stands out there. */
+.concept-bar :focus-visible, .site-foot :focus-visible { outline-color: #6fd3cc; }
+.skip:focus-visible { outline-color: #6fd3cc; outline-offset: -6px; }
+h1, h2, h3 { font-weight: 800; letter-spacing: -0.03em; line-height: 1; text-wrap: balance; }
+h2 { font-size: clamp(2.25rem, 1.5rem + 3vw, 3.75rem); }
+h3 { font-size: 1.375rem; letter-spacing: -0.01em; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: #fff; padding: 8px 14px; z-index: 20; }
+.skip:focus { left: 8px; }
+.concept-bar { background: var(--ink); color: #fff; font-size: 0.875rem; text-align: center; padding: 8px var(--edge); }
+.sample { font-size: 0.8125rem; color: var(--muted); font-weight: 400; }
+.note, .sample-note { color: var(--muted); font-size: 0.9375rem; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 52px; padding: 0 26px; border-radius: 10px;
+  background: var(--acc); color: #fff; border: 2px solid var(--acc);
+  font: 600 1rem/1 var(--font-figtree); text-decoration: none; cursor: pointer;
+  transition: background-color 0.2s, transform 0.15s;
+}
+.btn:hover { background: var(--acc-dark); border-color: var(--acc-dark); }
+.btn:active { transform: scale(0.97); }
+/* Before the booking form's script runs, Confirm booking is disabled: dimmed, with a turning ring, so
+   it reads as "loading", not as a button that does nothing. Hovering doesn't darken it. */
+.btn:disabled, .btn:disabled:hover { opacity: 0.6; cursor: progress; gap: 10px; background: var(--acc); border-color: var(--acc); transform: none; }
+.btn:disabled::before { content: ''; width: 0.875em; height: 0.875em; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: btn-spin 0.8s linear infinite; }
+@keyframes btn-spin { to { transform: rotate(360deg); } }
+.btn-small { min-height: 44px; padding: 0 18px; font-size: 0.9375rem; }
+.btn-ghost { background: #fff; color: var(--acc); }
+.btn-ghost:hover { background: var(--tint); color: var(--acc-dark); }
+
+.site-head { display: flex; align-items: center; justify-content: space-between; gap: 12px 32px; padding: 18px var(--edge); flex-wrap: wrap; }
+.logo { font-weight: 800; font-size: 1.375rem; text-decoration: none; }
+.logo span { color: var(--acc); }
+.nav { display: flex; gap: 4px 28px; flex-wrap: wrap; font-weight: 600; font-size: 0.9375rem; }
+.nav a { text-decoration: none; padding: 10px 0; display: inline-block; }
+.nav a:hover { color: var(--acc); }
+
+.emergency {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; justify-content: center; align-items: center; gap: 6px 16px; flex-wrap: wrap;
+  background: var(--warm); padding: 12px var(--edge); font-size: 1rem;
+}
+
+/* The hero runs edge to edge; its text lines up with the sections. The text sits in a grid column, where
+   100% isn't the page, so it measures the hero instead (100cqw). */
+.hero { display: grid; grid-template-columns: 1.05fr 1fr; min-height: calc(100svh - 160px); container-type: inline-size; }
+.hero-copy { padding: clamp(32px, 6vw, 72px) var(--m); padding-left: max(var(--m), (100cqw - 1328px) / 2); display: grid; align-content: center; justify-items: start; }
+.hero h1 { font-size: clamp(3rem, 1.8rem + 4.6vw, 5.5rem); line-height: 0.98; letter-spacing: -0.035em; max-width: 12ch; }
+.lead { font-size: 1.25rem; max-width: 34ch; margin: 24px 0 32px; }
+.slots-wrap { margin-top: 40px; }
+.slots-h { font-size: 0.9375rem; font-weight: 600; letter-spacing: 0; margin-bottom: 12px; color: var(--muted); }
+.slots { display: flex; gap: 12px; flex-wrap: wrap; }
+.slots button {
+  border: 0; background: var(--tint); color: var(--ink); border-radius: 10px; padding: 12px 18px; min-height: 56px;
+  font: 600 0.9375rem/1.3 var(--font-figtree); text-align: left; cursor: pointer; transition: background-color 0.2s;
+}
+.slots button small { display: block; font-weight: 400; font-size: 0.875rem; }
+.slots button:hover { background: #cbe7e3; }
+.hero-pic img { width: 100%; height: 100%; object-fit: cover; object-position: 52% 50%; }
+
+/* Sections grow with the screen up to 1440 px, then stay centred (see --edge). */
+section { padding: clamp(80px, 10vw, 140px) var(--edge) 0; }
+.hero { padding: 0; }
+.section-head { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 48px; align-items: end; margin-bottom: 40px; }
+.section-head p { color: var(--muted); max-width: 44ch; }
+
+.book-form { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 32px; background: var(--tint); padding: clamp(24px, 4vw, 48px); border-radius: 16px; }
+.field-wide { grid-column: 1 / -1; }
+.field { display: grid; gap: 6px; font-weight: 600; font-size: 0.9375rem; min-width: 0; }
+.field input, .field select { min-width: 0; min-height: 52px; padding: 10px 14px; border: 1px solid #5a8984; border-radius: 10px; background: #fff; font: 400 1rem var(--font-figtree); color: var(--ink); }
+.field input[aria-invalid='true'] { border-color: #9a2c12; box-shadow: 0 0 0 1px #9a2c12; }
+.choice { border: 0; padding: 0; min-width: 0; }
+.choice legend { font-weight: 600; font-size: 0.9375rem; margin-bottom: 6px; }
+.choice-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-width: 360px; }
+.choice-item { position: relative; cursor: pointer; }
+.choice-item input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.choice-item:has(input:disabled), .choice-item input:disabled { cursor: not-allowed; }
+.choice-item span { display: flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 10px; background: #fff; border: 1px solid #9cc5c0; font-weight: 600; transition: background-color 0.2s, color 0.2s; }
+/* The heavier border marks the choice where background colours are dropped (high contrast, printing). */
+.choice-item input:checked + span { background: var(--acc); color: #fff; border: 3px solid var(--acc); }
+.choice-item input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; }
+.choice-item input:disabled + span { background: transparent; color: #7c9396; text-decoration: line-through; cursor: not-allowed; }
+@media (forced-colors: active) {
+  .choice-item input:checked + span { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; }
+  /* High contrast gives every border one colour, which closes the ring into an "O"; keep its gap. */
+  .btn:disabled::before { forced-color-adjust: none; border-color: GrayText; border-right-color: transparent; }
+}
+.times { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
+.times .empty { grid-column: 1 / -1; color: var(--muted); font-weight: 400; }
+.book-foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.form-error { color: #9a2c12; font-weight: 600; }
+.book-done { background: var(--tint); padding: 40px; border-radius: 16px; max-width: 640px; display: grid; gap: 16px; justify-items: start; overflow-wrap: anywhere; }
+.book-done h3 { font-size: 2rem; }
+
+.services { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: start; }
+.services-text > p { color: var(--muted); max-width: 44ch; margin: 16px 0 32px; }
+.price-list li { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 16px 0; border-bottom: 1px solid #d5e8e5; }
+.price-list .p-name { font-weight: 600; font-size: 1.125rem; }
+.price-list .p-price { font-weight: 600; font-variant-numeric: tabular-nums; }
+.price-list .p-desc { grid-column: 1 / -1; color: var(--muted); font-size: 0.9375rem; }
+.services-pic img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; }
+
+.vet-list { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 32px; margin-top: 40px; align-items: start; }
+.vet { display: grid; gap: 8px; padding-top: 20px; border-top: 4px solid var(--acc); }
+.vet-role { color: var(--acc); font-weight: 600; }
+.vet-pic img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; }
+.sample-note { margin-top: 16px; }
+
+.find { display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; align-items: start; }
+.find-text { display: grid; gap: 20px; }
+.address { font-size: 1.375rem; font-weight: 600; line-height: 1.3; }
+.hours { border-collapse: collapse; width: 100%; max-width: 420px; font-variant-numeric: tabular-nums; }
+.hours caption { text-align: left; font-weight: 600; margin-bottom: 8px; }
+.hours th, .hours td { text-align: left; padding: 8px 0; border-bottom: 1px solid #d5e8e5; font-weight: 400; }
+.hours td { text-align: right; white-space: nowrap; }
+/* em here is the browser's text size: with very large text on a small phone, a time range breaks after its dash instead of running off the screen. */
+@media (max-width: 17.5em) { .hours td { white-space: normal; } }
+.hours tr.today th, .hours tr.today td { font-weight: 800; color: var(--acc); }
+/* The map is a still preview, so swipes and the mouse wheel scroll the page; the link opens the full map. */
+.map iframe { width: 100%; height: 440px; border: 0; border-radius: 16px; pointer-events: none; }
+.map-link { display: inline-block; margin-top: 12px; padding: 10px 0; font-weight: 600; }
+
+.not-found { display: grid; gap: 20px; justify-items: start; }
+.not-found h1 { font-size: clamp(2.5rem, 1.5rem + 4vw, 4.5rem); }
+.not-found p { color: var(--muted); font-size: 1.25rem; }
+/* The 404 page is shorter than most screens: let its main grow so the footer reaches the bottom. */
+body:has(.not-found) { display: flex; flex-direction: column; min-height: 100svh; }
+body:has(.not-found) main { flex: 1; }
+
+.site-foot { margin-top: clamp(80px, 10vw, 140px); background: var(--ink); color: #fff; padding: 48px var(--edge); display: grid; gap: 16px; }
+.site-foot .logo span { color: #6fd3cc; }
+.site-foot p { max-width: 60ch; }
+.credits summary { cursor: pointer; font-weight: 600; min-height: 44px; display: list-item; padding-block: 10px; }
+.credits ul { display: grid; gap: 6px; font-size: 0.875rem; padding-top: 8px; }
+
+@media (max-width: 860px) {
+  .hero, .services, .find, .section-head { grid-template-columns: 1fr; }
+  .hero { min-height: 0; }
+  .hero-pic img { aspect-ratio: 4 / 3; height: auto; }
+  .vet-list { grid-template-columns: 1fr; }
+  .book-form { grid-template-columns: 1fr; }
+  .services-pic img { aspect-ratio: 16 / 10; }
+}
+@media (max-width: 600px) {
+  .site-head .btn-small { display: none; }
+}
+@media (max-width: 520px) {
+  /* Room for the emergency bar when it wraps to two lines, plus a field's label and focus ring. */
+  html { scroll-padding-top: 112px; }
+  /* Always two lines, so the bar's height doesn't change when Figtree replaces the fallback font. */
+  .emergency { flex-direction: column; gap: 2px; }
+  .lead { font-size: 1.125rem; }
+  .map iframe { height: 320px; }
+  .book-done { padding: 24px; }
+}
+@media print {
+  .emergency { position: static; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+  /* Slower, not stopped: a still ring reads as stuck. */
+  .btn:disabled::before { animation-duration: 6s; }
+}
